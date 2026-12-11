@@ -1,0 +1,113 @@
+<!DOCTYPE html>
+<html>
+<link rel"stylesheet" href="jade.css">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Villamor's website'</title>
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
+    body { font-family: "Segoe UI", system-ui, sans-serif; background: #0b1020; color: #e5e7eb; line-height: 1.6; }
+
+    nav {
+      position: sticky; top: 0;
+      display: flex; flex-wrap: wrap; justify-content: space-between; gap: 12px;
+      padding: 16px 24px; background: #111831;
+    }
+    nav a { color: #e5e7eb; text-decoration: none; margin-left: 14px; }
+    nav a:hover { color: #22d3ee; }
+
+    header { text-align: center; padding: 90px 20px; background: linear-gradient(135deg, #0e7490, #9d174d); }
+    header h1 { font-size: 2.5rem; }
+
+    section { max-width: 800px; margin: auto; padding: 60px 20px; text-align: center; }
+    h2 { margin-bottom: 20px; color: #22d3ee; }
+
+    .cards { display: flex; flex-wrap: wrap; gap: 16px; }
+    .card { flex: 1; min-width: 200px; padding: 24px; background: #17203d; border-radius: 16px; transition: transform 0.2s; }
+    .card:hover { transform: translateY(-8px); }
+
+    #box { display: flex; flex-wrap: wrap; justify-content: center; gap: 12px; margin: 20px 0; }
+    #box div { background: #2563eb; padding: 20px 30px; border-radius: 12px; font-weight: bold; }
+
+    form { display: flex; flex-direction: column; gap: 12px; max-width: 400px; margin: auto; }
+    input, textarea { font: inherit; padding: 12px; border-radius: 10px; border: none; }
+
+    button, .btn {
+      display: inline-block; font: inherit; font-weight: bold; text-decoration: none;
+      background: #22d3ee; color: #0b1020; border: none; border-radius: 999px;
+      padding: 12px 28px; cursor: pointer;
+    }
+
+    footer { text-align: center; padding: 20px; background: #111831; }
+  </style>
+</head>
+<body>
+
+  <nav>
+    <strong>VILLAMOR</strong>
+    <div>
+      <a href="#about">About</a>
+      <a href="#elements">Elements</a>
+      <a href="#playground">Playground</a>
+      <a href="#contact">Contact</a>
+    </div>
+  </nav>
+
+  <header>
+    <h1>Villamor's website'</h1>
+    <p>Gwapo si chris, goder, and jp.</p><br>
+    <a class="btn" href="#about">Start</a>
+  </header>
+
+  <section id="about">
+    <h2>About</h2>
+    <p>this website is dedicated to this three historic human.</p>
+  </section>
+
+  <section id="elements">
+    <h2>Elements</h2>
+    <div class="cards">
+      <div class="card"><h3>CHRIS</h3><p>CUTE.</p></div>
+      <div class="card"><h3>GODER</h3><p>DAKOG LUSO.</p></div>
+      <div class="card"><h3>JP</h3><p>GWAPO.</p></div>
+    </div>
+  </section>
+
+  <section id="playground">
+    <h2>Villamor's Museum'</h2>
+    <div id="box"><div>1</div><div>2</div><div>3</div></div>
+    <button id="add">+ Add box</button>
+  </section>
+
+  <section id="contact">
+    <h2>Contact</h2>
+    <form id="form">
+      <input id="name" placeholder="Name" required>
+      <textarea placeholder="Message" rows="4" required></textarea>
+      <button type="submit">Send</button>
+    </form>
+    <p id="reply"></p>
+  </section>
+
+  <footer>© 2026 MyWebsite</footer>
+
+  <script>
+    const box = document.getElementById("box");
+
+    document.getElementById("add").addEventListener("click", function () {
+      const item = document.createElement("div");
+      item.textContent = box.children.length + 1;
+      box.appendChild(item);
+    });
+
+    document.getElementById("form").addEventListener("submit", function (e) {
+      e.preventDefault();
+      const name = document.getElementById("name").value;
+      document.getElementById("reply").textContent = "thank you, please wait for further notofication";
+      this.reset();
+    });
+  </script>
+</body>
+</html>
